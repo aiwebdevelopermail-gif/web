@@ -49,61 +49,6 @@
     revealEls.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  /* ---------- Animated counters ---------- */
-  var activeCounters = 0;
-
-  function animateCounter(el) {
-    var target = parseInt(el.getAttribute("data-target"), 10);
-    var duration = 1400;
-    var start = null;
-    var done = false;
-    activeCounters++;
-
-    function finish() {
-      if (done) return;
-      done = true;
-      el.textContent = String(target);
-      activeCounters--;
-    }
-
-    function step(timestamp) {
-      if (done) return;
-      if (!start) start = timestamp;
-      var progress = Math.min((timestamp - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = String(Math.round(target * eased));
-      if (progress < 1) requestAnimationFrame(step);
-      else finish();
-    }
-
-    requestAnimationFrame(step);
-    /* Safety net: rAF pauses in background tabs, so always settle on the
-       real number even if the animation never runs. */
-    setTimeout(finish, duration + 200);
-  }
-
-  /* Markup ships the real number so the page is correct without JS;
-     we only reset to 0 right before animating. */
-  var counters = document.querySelectorAll(".counter");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    var counterObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var el = entry.target;
-            el.textContent = "0";
-            animateCounter(el);
-            counterObserver.unobserve(el);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-    counters.forEach(function (el) { counterObserver.observe(el); });
-  }
-
   /* ---------- FAQ accordion ---------- */
   var faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach(function (item) {
