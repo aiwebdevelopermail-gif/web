@@ -1,44 +1,46 @@
-# AI Web Developer — Website
+# AI Web Developer
 
 Professional website for **[@ai.webdeveloper](https://www.instagram.com/ai.webdeveloper/)** —
-websites & AI automation for small businesses.
+fixed-price websites and AI automation for small businesses.
 
-**Live site:** https://aiwebdevelopermail-gif.github.io/web/
+**Live:** https://aiwebdevelopermail-gif.github.io/web/
 
-## About
+## Design direction
 
-A modern, mobile-first, single-page site built with plain HTML, CSS & JavaScript
-(no build step needed). It showcases:
+Editorial and restrained rather than "tech startup":
 
-- Services — business websites, AI automation, mobile-first design, WhatsApp & chat,
-  Google presence & SEO, care & maintenance
-- Why a website — Instagram-only vs Website + AI comparison
-- Process — DM “WEBSITE” → design → build → launch & grow
-- Pricing — Starter / Growth / Pro + AI packages
-- Instagram — latest tips from [@ai.webdeveloper](https://www.instagram.com/ai.webdeveloper/)
-- FAQ + CTA — DM “WEBSITE” on Instagram to get started
+- **Palette** — warm off-white paper (`#FBFAF7`), near-black ink (`#14161A`),
+  one muted green accent (`#1F4B3F`). No gradients, no glow, no neon.
+- **Typography** — Fraunces (display serif) for headings, Inter for body and UI.
+- **Structure** — hairline rules and a 12-column shell instead of floating cards.
+- **Motion** — one subtle reveal on scroll. No auto-playing marquees, counters,
+  or looping float animations.
+
+## Sections
+
+Hero · stats · industries · services (6) · approach note · Instagram-vs-website
+comparison · 4-step process · pricing (3 fixed packages) · Instagram notes ·
+FAQ · contact panel · footer
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Page structure & content |
-| `styles.css` | Design system, layout & animations |
-| `script.js` | Mobile nav, scroll reveal, counters, FAQ accordion |
-| `assets/hero-device.jpg` | Hero photo — laptop & phone showing a business website |
-| `assets/business-owner.jpg` | Showcase photo — small business owner in her café |
-| `assets/ai-network.jpg` | AI neural-network art — CTA section background |
-| `assets/og-image.jpg` | 1200×630 social share card (Open Graph / Twitter) |
-| `.nojekyll` | Ensures GitHub Pages serves files as-is |
+| `index.html` | Page structure and content |
+| `styles.css` | Design system, layout, responsive rules |
+| `script.js` | Mobile nav, FAQ accordion, scroll reveal |
+| `assets/hero-workspace.jpg` | Hero photograph |
+| `assets/design-detail.jpg` | Approach section photograph |
+| `assets/og-image.jpg` | 1200×630 social share card |
+| `.nojekyll` | Serves files as-is on GitHub Pages |
 | `.github/workflows/pages.yml` | Auto-deploy to GitHub Pages on push |
 
 ## Hosting
 
-Hosted on **GitHub Pages** via GitHub Actions. Every push to `main`
-(or the active feature branch) automatically redeploys the site.
+Deployed on **GitHub Pages** through GitHub Actions. Every push to the deploy
+branch rebuilds the site automatically.
 
-## Get started
+## Getting in touch
 
-Want a website for your business? DM **“WEBSITE”** on
-[Instagram](https://www.instagram.com/ai.webdeveloper/) or email
-aiwebdevelopermail@gmail.com.
+DM **“WEBSITE”** on [Instagram](https://www.instagram.com/ai.webdeveloper/)
+or email aiwebdevelopermail@gmail.com.
