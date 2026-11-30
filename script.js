@@ -106,22 +106,6 @@
     });
   });
 
-  /* ---------- Hero mockup subtle tilt ---------- */
-  var mockup = document.getElementById("browserMockup");
-  var heroVisual = mockup ? mockup.closest(".hero-visual") : null;
-  if (heroVisual && window.matchMedia("(hover: hover)").matches) {
-    heroVisual.addEventListener("mousemove", function (e) {
-      var rect = heroVisual.getBoundingClientRect();
-      var x = (e.clientX - rect.left) / rect.width - 0.5;
-      var y = (e.clientY - rect.top) / rect.height - 0.5;
-      mockup.style.transform =
-        "perspective(1200px) rotateY(" + (x * 8 - 6) + "deg) rotateX(" + (-y * 6 + 2) + "deg)";
-    });
-    heroVisual.addEventListener("mouseleave", function () {
-      mockup.style.transform = "perspective(1200px) rotateY(-6deg) rotateX(2deg)";
-    });
-  }
-
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = String(new Date().getFullYear());
 })();

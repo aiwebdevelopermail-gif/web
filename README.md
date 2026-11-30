@@ -25,6 +25,9 @@ A modern, mobile-first, single-page site built with plain HTML, CSS & JavaScript
 | `index.html` | Page structure & content |
 | `styles.css` | Design system, layout & animations |
 | `script.js` | Mobile nav, scroll reveal, counters, FAQ accordion |
+| `assets/hero-device.jpg` | Hero photo — laptop & phone showing a business website |
+| `assets/business-owner.jpg` | Showcase photo — small business owner in her café |
+| `assets/ai-network.jpg` | AI neural-network art — CTA section background |
 | `.nojekyll` | Ensures GitHub Pages serves files as-is |
 | `.github/workflows/pages.yml` | Auto-deploy to GitHub Pages on push |
 
