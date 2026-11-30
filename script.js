@@ -64,22 +64,26 @@
     requestAnimationFrame(step);
   }
 
+  /* Markup ships the real number so the page is correct without JS;
+     we only reset to 0 right before animating. */
   var counters = document.querySelectorAll(".counter");
-  if ("IntersectionObserver" in window) {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("IntersectionObserver" in window && !reduceMotion) {
     var counterObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            counterObserver.unobserve(entry.target);
+            var el = entry.target;
+            el.textContent = "0";
+            animateCounter(el);
+            counterObserver.unobserve(el);
           }
         });
       },
       { threshold: 0.5 }
     );
     counters.forEach(function (el) { counterObserver.observe(el); });
-  } else {
-    counters.forEach(function (el) { el.textContent = el.getAttribute("data-target"); });
   }
 
   /* ---------- FAQ accordion ---------- */
