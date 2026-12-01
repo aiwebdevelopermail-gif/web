@@ -906,3 +906,22 @@ p { margin: 0; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ============ Enquiry form ============ */
+.quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+@media (max-width: 860px) { .quote-grid { grid-template-columns: 1fr; gap: 2rem; } }
+.quote-points { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.quote-points li { padding: 0.45rem 0 0.45rem 1.4rem; position: relative; opacity: 0.85; }
+.quote-points li::before { content: "—"; position: absolute; left: 0; opacity: 0.6; }
+.quote-form { background: #ffffff; border: 1px solid #e6e2d6; border-radius: 14px; padding: 1.5rem; display: grid; gap: 1rem; }
+.quote-form label { display: grid; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.01em; }
+.quote-form input, .quote-form select, .quote-form textarea {
+  font: inherit; font-weight: 400; padding: 0.75rem 0.85rem; border: 1px solid #ddd9cc;
+  border-radius: 9px; background: #fdfcf9; color: #14161a; width: 100%; box-sizing: border-box;
+}
+.quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus {
+  outline: 2px solid #14161a; outline-offset: 1px; border-color: transparent;
+}
+.quote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .quote-row { grid-template-columns: 1fr; } }
+.quote-note { font-size: 0.8rem; opacity: 0.75; margin: 0; }

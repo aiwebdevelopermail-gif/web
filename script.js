@@ -99,3 +99,25 @@
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
+
+
+/* ============ Enquiry form (mailto, no backend) ============ */
+(function () {
+  var form = document.getElementById("quoteForm");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var v = function (n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; };
+    var business = v("business");
+    var body = [
+      "Name: " + v("name"),
+      "Business: " + business,
+      "Package: " + v("package"),
+      "",
+      v("message")
+    ].join("\n");
+    var url = "mailto:aiwebdevelopermail@gmail.com?subject=" + encodeURIComponent("Website enquiry — " + business) + "&body=" + encodeURIComponent(body);
+    window.location.href = url;
+  });
+})();
