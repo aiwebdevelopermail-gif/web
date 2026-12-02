@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aiwebdevelopermail-gif.github.io/web/sitemap.xml
